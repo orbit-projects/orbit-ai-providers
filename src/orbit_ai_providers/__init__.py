@@ -13,4 +13,8 @@
 # limitations under the License.
 """Replaceable AI model provider adapters for Orbit AI."""
 
+from orbit_ai_providers.openai import OpenAIConfig, OpenAIProvider, OpenAIResponsesModel
+
 __version__ = "0.1.0a1"
+
+__all__ = ["OpenAIConfig", "OpenAIProvider", "OpenAIResponsesModel", "__version__"]

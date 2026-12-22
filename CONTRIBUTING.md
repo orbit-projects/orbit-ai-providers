@@ -4,7 +4,14 @@ Read the [project overview](README.md) and [architecture guide](docs/architectur
 
 ## Development
 
-Use Python 3.11 through 3.14. Create an environment using the project's `pyproject.toml`, then run:
+Use Python 3.11 through 3.14. From the workspace root, install the local contracts package and this
+package's development tools:
+
+```bash
+python -m pip install -e ./orbit-ai -e './orbit-ai-providers[dev]'
+```
+
+Add the `openai` extra when validating against the official SDK. Then run from this repository:
 
 ```bash
 python -m pytest

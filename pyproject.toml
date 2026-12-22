@@ -30,7 +30,15 @@ Issues = "https://github.com/pranavmanglik/orbit-ai-providers/issues"
 Documentation = "https://github.com/pranavmanglik/orbit-ai-providers/tree/main/docs"
 
 [project.optional-dependencies]
-dev = ["build>=1.2,<2", "mypy>=1.13,<2", "pytest>=8,<10", "pytest-asyncio>=0.24,<2", "ruff>=0.8,<1"]
+openai = ["openai>=1.66,<3"]
+dev = [
+  "build>=1.2,<2",
+  "pip-audit>=2.10,<3",
+  "mypy>=1.13,<2",
+  "pytest>=8,<10",
+  "pytest-asyncio>=0.24,<2",
+  "ruff>=0.8,<1",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/orbit_ai_providers"]
