@@ -22,8 +22,6 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from pydantic import SecretStr, ValidationError
-
 from orbit_ai import (
     AIError,
     AIErrorCode,
@@ -38,6 +36,8 @@ from orbit_ai import (
     ResponseFormat,
     ToolChoice,
 )
+from pydantic import SecretStr, ValidationError
+
 from orbit_ai_providers import OpenAIConfig, OpenAIProvider
 
 
