@@ -21,8 +21,6 @@ from datetime import UTC, datetime
 from importlib import import_module
 from typing import Any, Protocol, cast
 
-from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field, SecretStr, field_validator
-
 from orbit_ai import (
     AIError,
     AIErrorCode,
@@ -40,6 +38,7 @@ from orbit_ai import (
     ResponseFormat,
     TokenUsage,
 )
+from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field, SecretStr, field_validator
 
 
 class OpenAIConfig(BaseModel):
@@ -138,7 +137,7 @@ class OpenAIProvider(ModelProvider):
         }
         if config.base_url is not None:
             options["base_url"] = str(config.base_url)
-        client_type = getattr(sdk, "AsyncOpenAI")
+        client_type = sdk.AsyncOpenAI
         return cast(_OpenAIClient, client_type(**options))
 
 
@@ -334,9 +333,7 @@ class OpenAIResponsesModel:
                 raise self._invalid_response() from None
             if not isinstance(arguments, dict):
                 raise self._invalid_response()
-            calls.append(
-                AIToolCall(call_id=item.call_id, name=item.name, arguments=arguments)
-            )
+            calls.append(AIToolCall(call_id=item.call_id, name=item.name, arguments=arguments))
         if not content and not calls:
             raise self._invalid_response()
 
