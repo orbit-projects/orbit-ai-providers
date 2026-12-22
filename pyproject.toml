@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "orbit-ai-providers"
+version = "0.1.0a1"
+description = "Replaceable AI model provider adapters for Orbit AI."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Orbit Contributors" }]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+  "pydantic>=2.9,<3",
+  "orbit-ai>=0.1.0a1,<0.2",
+]
+
+[project.urls]
+Source = "https://github.com/pranavmanglik/orbit-ai-providers"
+Issues = "https://github.com/pranavmanglik/orbit-ai-providers/issues"
+Documentation = "https://github.com/pranavmanglik/orbit-ai-providers/tree/main/docs"
+
+[project.optional-dependencies]
+dev = ["build>=1.2,<2", "mypy>=1.13,<2", "pytest>=8,<10", "pytest-asyncio>=0.24,<2", "ruff>=0.8,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/orbit_ai_providers"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["orbit_ai_providers"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["orbit_ai_providers"]
