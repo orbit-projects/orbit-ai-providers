@@ -15,6 +15,12 @@ python -m pip install 'orbit-ai-providers[openai]'
 The base package does not install a vendor SDK. This keeps provider choice explicit and avoids
 adding unused clients to an application's environment.
 
+## Compatibility and upgrades
+
+This package supports Python 3.11 through 3.14 and is pre-alpha. Its provider API may change before
+1.0. Review the [changelog](CHANGELOG.md) and the adapter's capability and SDK requirements when
+upgrading; the `openai` extra remains optional.
+
 ## OpenAI Responses API
 
 ```python

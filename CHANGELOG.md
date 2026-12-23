@@ -10,3 +10,4 @@ All notable changes to `orbit-ai-providers` are documented here.
 - Added an async OpenAI Responses API adapter with Pydantic configuration, request and response
   normalization, tool calls, streaming, and sanitized errors.
 - Added local fake-client tests; default tests do not contact a model provider.
+- Documented the supported Python range and pre-alpha upgrade guidance.
