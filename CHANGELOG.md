@@ -6,6 +6,7 @@ All notable changes to `orbit-ai-providers` are documented here.
 
 ### Added
 
+- Documented workspace installation and added a complete async OpenAI Responses API quickstart.
 - Established the initial repository boundary and development policy.
 - Added an async OpenAI Responses API adapter with Pydantic configuration, request and response
   normalization, tool calls, streaming, and sanitized errors.

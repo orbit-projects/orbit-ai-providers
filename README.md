@@ -6,10 +6,11 @@ credentials remain isolated from the provider-neutral Core package.
 
 ## Install
 
-Install the OpenAI integration explicitly:
+The package has not been published to PyPI. From the Orbit workspace root, install the local
+contracts and the OpenAI integration explicitly:
 
 ```bash
-python -m pip install 'orbit-ai-providers[openai]'
+python -m pip install -e ./orbit-ai -e './orbit-ai-providers[openai]'
 ```
 
 The base package does not install a vendor SDK. This keeps provider choice explicit and avoids
@@ -24,34 +25,47 @@ upgrading; the `openai` extra remains optional.
 ## OpenAI Responses API
 
 ```python
+import asyncio
+import os
+
 from pydantic import SecretStr
 
-from orbit_ai import AIModel, ModelCapability
+from orbit_ai import AIMessage, AIModel, ChatRequest, MessageRole, ModelCapability
 from orbit_ai_providers import OpenAIConfig, OpenAIProvider
 
-model_info = AIModel(
-    provider="openai",
-    model_id="your-model-id",
-    display_name="Configured model",
-    context_window=32_000,
-    capabilities=frozenset(
-        {ModelCapability.CHAT, ModelCapability.STREAMING, ModelCapability.STRUCTURED_OUTPUT}
-    ),
-)
-provider = OpenAIProvider(
-    OpenAIConfig(api_key=SecretStr("read-from-your-secret-store")),
-    [model_info],
-)
-model = provider.get_model(model_info.model_id)
+async def main() -> None:
+    model_info = AIModel(
+        provider="openai",
+        model_id="your-enabled-model-id",
+        display_name="Configured model",
+        context_window=32_000,
+        capabilities=frozenset({ModelCapability.CHAT}),
+    )
+    provider = OpenAIProvider(
+        OpenAIConfig(api_key=SecretStr(os.environ["OPENAI_API_KEY"])),
+        [model_info],
+    )
+    try:
+        request = ChatRequest(
+            model_id=model_info.model_id,
+            messages=(AIMessage(role=MessageRole.USER, content="Give a one-sentence greeting."),),
+        )
+        response = await provider.get_model(model_info.model_id).chat(request)
+        print(response.message.content)
+    finally:
+        await provider.aclose()
 
-# Build a ChatRequest with orbit-ai's Pydantic models and call await model.chat(request).
-# Always close a provider that created its own SDK client when its application shuts down.
+
+asyncio.run(main())
 ```
 
-Provide credentials through the application's secret manager or environment-backed configuration.
-`SecretStr` masks the key in model representations. The adapter does not log request content or raw
-provider errors. It maps failures to bounded Orbit AI errors. SDK retries are disabled so retry
-ownership remains visible to the application or workflow layer.
+Set `OPENAI_API_KEY` through the application's secret manager or environment. Replace
+`your-enabled-model-id` with a model available to your account. `SecretStr` masks the key in model
+representations. The adapter does not log request content or raw provider errors. It maps failures
+to bounded Orbit AI errors. SDK retries are disabled so retry ownership remains visible to the
+application or workflow layer. The sample sends a live request when run and is not part of the
+default test suite. Always close a provider that created its own SDK client when the application
+shuts down.
 
 See [architecture](docs/architecture.md), [development and release checks](docs/development.md),
 and [contribution guidance](CONTRIBUTING.md) before adding another provider. Each adapter must pass
