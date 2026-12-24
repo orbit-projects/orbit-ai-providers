@@ -25,9 +25,9 @@ dependencies = [
 ]
 
 [project.urls]
-Source = "https://github.com/pranavmanglik/orbit-ai-providers"
-Issues = "https://github.com/pranavmanglik/orbit-ai-providers/issues"
-Documentation = "https://github.com/pranavmanglik/orbit-ai-providers/tree/main/docs"
+Source = "https://github.com/orbit-projects/orbit-ai-providers"
+Issues = "https://github.com/orbit-projects/orbit-ai-providers/issues"
+Documentation = "https://github.com/orbit-projects/orbit-ai-providers/tree/main/docs"
 
 [project.optional-dependencies]
 openai = ["openai>=1.66,<3"]
