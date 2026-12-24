@@ -4,20 +4,24 @@ Read the [project overview](README.md) and [architecture guide](docs/architectur
 
 ## Development
 
-Use Python 3.11 through 3.14. From the workspace root, install the local contracts package and this
-package's development tools:
+Follow the [development and release guide](docs/development.md) for supported Python versions,
+provider extras, quality commands, and release gates. From the workspace root, install the local
+contracts package and this package's development tools:
 
 ```bash
 python -m pip install -e ./orbit-ai -e './orbit-ai-providers[dev]'
 ```
 
-Add the `openai` extra when validating against the official SDK. Then run from this repository:
+Add the `openai` extra only when a check needs the official SDK. Run the baseline gates from this
+repository:
 
 ```bash
 python -m pytest
 python -m ruff check src tests
 python -m ruff format --check src tests
+python -m mypy
 python -m build
+pip-audit --skip-editable --progress-spinner off
 ```
 
 Default tests must use deterministic fakes and local clients. Tests that need credentials, external providers, large model downloads, or paid services must be opt-in and documented.

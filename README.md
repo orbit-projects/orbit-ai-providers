@@ -53,8 +53,8 @@ Provide credentials through the application's secret manager or environment-back
 provider errors. It maps failures to bounded Orbit AI errors. SDK retries are disabled so retry
 ownership remains visible to the application or workflow layer.
 
-See [architecture](docs/architecture.md) and [contribution guidance](CONTRIBUTING.md) before adding
-another provider. Each adapter must pass the same local contract tests and must not make live API
-calls in the default test suite. The OpenAI adapter follows the
-[Responses API](https://platform.openai.com/docs/api-reference/responses); confirm current vendor
-documentation before changing its mapping.
+See [architecture](docs/architecture.md), [development and release checks](docs/development.md),
+and [contribution guidance](CONTRIBUTING.md) before adding another provider. Each adapter must pass
+the same local contract tests. Default tests must not make live API calls. The OpenAI adapter
+follows the [Responses API](https://platform.openai.com/docs/api-reference/responses); confirm
+current vendor documentation before changing its mapping.
