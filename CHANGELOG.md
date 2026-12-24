@@ -4,6 +4,10 @@ All notable changes to `orbit-ai-providers` are documented here.
 
 ## [0.1.0a1] - Unreleased
 
+### Changed
+
+- Point package metadata source, issue, and documentation links to the Orbit Projects repository.
+
 ### Added
 
 - Documented workspace installation and added a complete async OpenAI Responses API quickstart.

@@ -14,8 +14,22 @@
 
 """Package-level smoke checks."""
 
+import tomllib
+from pathlib import Path
+
 from orbit_ai_providers import __version__
 
 
 def test_package_version_is_declared() -> None:
     assert __version__ == "0.1.0a1"
+
+
+def test_project_urls_use_the_organization_repository() -> None:
+    project = tomllib.loads(
+        (Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+    )["project"]
+    base = "https://github.com/orbit-projects/orbit-ai-providers"
+
+    assert project["urls"]["Source"] == base
+    assert project["urls"]["Issues"] == f"{base}/issues"
+    assert project["urls"]["Documentation"] == f"{base}/tree/main/docs"
