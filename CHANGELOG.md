@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Remove current package distribution-status wording and document the optional OpenAI extra.
 - Add opt-in live OpenAI chat and streaming integration checks using the configured account model.
 
 All notable changes to `orbit-ai-providers` are documented here.

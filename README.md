@@ -6,8 +6,8 @@ credentials remain isolated from the provider-neutral Core package.
 
 ## Install
 
-This package is not currently distributed. Installation instructions will be added when a
-supported distribution is available.
+Install this package from the package sources configured for your application. Add the
+`[openai]` extra when using the OpenAI Responses API adapter.
 
 The base package does not install a vendor SDK. This keeps provider choice explicit and avoids
 adding unused clients to an application's environment.
