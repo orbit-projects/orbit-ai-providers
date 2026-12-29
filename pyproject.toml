@@ -47,6 +47,7 @@ packages = ["src/orbit_ai_providers"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+markers = ["live: makes requests to a configured external model provider"]
 
 [tool.ruff]
 line-length = 100

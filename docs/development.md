@@ -34,6 +34,19 @@ Default tests use fake async SDK clients and deterministic model descriptions. K
 credentials, private prompts, model downloads, and paid services opt-in. A fake transport does not
 prove live provider compatibility.
 
+The live OpenAI integration checks are separate from the default suite. Run them only with an API
+key and a model enabled for the account:
+
+```bash
+export ORBIT_OPENAI_API_KEY='…'
+export ORBIT_OPENAI_MODEL='your-enabled-model-id'
+python -m pytest -q -m live tests/integration/test_openai_live.py
+```
+
+These checks send real chat and streaming requests and may incur provider charges. They are skipped
+when either variable is missing. Hosted CI does not receive these credentials and does not establish
+live OpenAI compatibility.
+
 ## Adapter changes
 
 - Keep vendor SDK objects inside their adapter and expose only normalized `orbit-ai` contracts.
