@@ -1,8 +1,8 @@
 # Orbit AI Providers
 
 Orbit AI Providers implements replaceable model adapters against the stable contracts in
-[`orbit-ai`](../orbit-ai/README.md). Its first adapter uses OpenAI's Responses API. Provider SDKs and
-credentials remain isolated from the provider-neutral Core package.
+[`orbit-ai`](https://github.com/orbit-projects/orbit-ai). Its first adapter uses OpenAI's Responses
+API. Provider SDKs and credentials remain isolated from the provider-neutral Core package.
 
 ## Install
 
