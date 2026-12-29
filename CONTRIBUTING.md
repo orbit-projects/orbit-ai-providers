@@ -5,11 +5,11 @@ Read the [project overview](README.md) and [architecture guide](docs/architectur
 ## Development
 
 Follow the [development and release guide](docs/development.md) for supported Python versions,
-provider extras, quality commands, and release gates. From the workspace root, install the local
-contracts package and this package's development tools:
+provider extras, quality commands, and release gates. Use an environment with the Orbit AI contracts
+available, then install this package's development tools:
 
 ```bash
-python -m pip install -e ./orbit-ai -e './orbit-ai-providers[dev]'
+python -m pip install -e '.[dev]'
 ```
 
 Add the `openai` extra only when a check needs the official SDK. Run the baseline gates from this

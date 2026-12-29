@@ -6,17 +6,17 @@ belong here; shared model contracts and tool authorization do not.
 
 ## Local setup
 
-The package supports CPython 3.11 through 3.14. From the workspace root, install the local contracts
-package and this package's development tools:
+The package supports CPython 3.11 through 3.14. Use an environment with the Orbit AI contracts
+available, then install this package's development tools:
 
 ```bash
-python -m pip install -e ./orbit-ai -e './orbit-ai-providers[dev]'
+python -m pip install -e '.[dev]'
 ```
 
 Install the provider extra only when a check needs the official SDK:
 
 ```bash
-python -m pip install -e './orbit-ai-providers[openai]'
+python -m pip install -e '.[openai]'
 ```
 
 Run the repository's quality checks from its root:
