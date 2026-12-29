@@ -6,12 +6,8 @@ credentials remain isolated from the provider-neutral Core package.
 
 ## Install
 
-The package has not been published to PyPI. From the Orbit workspace root, install the local
-contracts and the OpenAI integration explicitly:
-
-```bash
-python -m pip install -e ./orbit-ai -e './orbit-ai-providers[openai]'
-```
+This package is not currently distributed. Installation instructions will be added when a
+supported distribution is available.
 
 The base package does not install a vendor SDK. This keeps provider choice explicit and avoids
 adding unused clients to an application's environment.
