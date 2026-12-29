@@ -1,8 +1,8 @@
 # Development and release checks
 
 `orbit-ai-providers` implements replaceable adapters for the provider-neutral contracts in
-[`orbit-ai`](../orbit-ai/README.md). Provider SDKs, credentials, wire mappings, and error translation
-belong here; shared model contracts and tool authorization do not.
+[`orbit-ai`](https://github.com/orbit-projects/orbit-ai). Provider SDKs, credentials, wire mappings,
+and error translation belong here; shared model contracts and tool authorization do not.
 
 ## Local setup
 
