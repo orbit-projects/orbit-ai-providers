@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add opt-in live OpenAI chat and streaming integration checks using the configured account model.
+
 All notable changes to `orbit-ai-providers` are documented here.
 
 ## [0.1.0a1] - Unreleased
