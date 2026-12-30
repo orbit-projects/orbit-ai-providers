@@ -240,6 +240,40 @@ def test_stream_yields_text_and_final_reason_then_closes_stream() -> None:
     assert stream.closed
 
 
+def test_stream_cleanup_errors_are_normalized_without_provider_details() -> None:
+    class FailingCloseStream(FakeStream):
+        async def close(self) -> None:
+            raise ValueError("private provider cleanup detail")
+
+    stream = FailingCloseStream(
+        [
+            SimpleNamespace(
+                type="response.completed",
+                response=SimpleNamespace(id="resp-stream", status="completed", output=()),
+            )
+        ]
+    )
+    client = FakeClient(stream)
+    provider = OpenAIProvider(
+        _config(),
+        [_model(ModelCapability.CHAT, ModelCapability.STREAMING)],
+        client=client,
+    )
+    request = ChatRequest(
+        model_id="test-model",
+        messages=(AIMessage(role=MessageRole.USER, content="Hello"),),
+    )
+
+    async def collect() -> list[object]:
+        return [event async for event in provider.get_model("test-model").stream(request)]
+
+    with pytest.raises(AIError) as error:
+        asyncio.run(collect())
+
+    assert error.value.info.code is AIErrorCode.UNAVAILABLE
+    assert "private provider cleanup detail" not in str(error.value)
+
+
 def test_provider_does_not_close_an_injected_client() -> None:
     client = FakeClient(object())
     provider = OpenAIProvider(_config(), [_model()], client=client)

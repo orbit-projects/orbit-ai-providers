@@ -180,6 +180,7 @@ class OpenAIResponsesModel:
         stream: Any = None
         sequence = 0
         response_id: str | None = None
+        failed = False
         try:
             stream = await self._client.responses.create(
                 **self._request_payload(request), stream=True
@@ -222,13 +223,22 @@ class OpenAIResponsesModel:
                 elif event_type in {"response.failed", "error"}:
                     raise self._translate_error(getattr(event, "error", event))
         except AIError:
+            failed = True
             raise
         except Exception as exc:
+            failed = True
             raise self._translate_error(exc) from None
+        except BaseException:
+            failed = True
+            raise
         finally:
             close = getattr(stream, "close", None)
             if close is not None:
-                await close()
+                try:
+                    await close()
+                except Exception as exc:
+                    if not failed:
+                        raise self._translate_error(exc) from None
 
     def _validate_request(self, request: ChatRequest) -> None:
         if request.model_id != self._info.model_id:
