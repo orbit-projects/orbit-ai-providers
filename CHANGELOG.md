@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Normalize OpenAI stream cleanup failures without exposing SDK exception details or replacing
+  cancellation and earlier stream errors.
 - Fix links to the Orbit AI contract repository for standalone clones.
 - Remove current package distribution-status wording and document the optional OpenAI extra.
 - Add opt-in live OpenAI chat and streaming integration checks using the configured account model.
